@@ -6,7 +6,7 @@ import 'details_job_screen.dart';
 class HomeMenuScreen extends StatefulWidget{
   @override
   State<StatefulWidget> createState() => _HomeScreenState();
-  
+
 }
 
 class _HomeScreenState extends State<HomeMenuScreen>{
@@ -45,6 +45,7 @@ class _HomeScreenState extends State<HomeMenuScreen>{
                           setState(() {
                             value = _contUsuario;
                           });
+                          return null;
                         }
                       },
 
@@ -67,6 +68,7 @@ class _HomeScreenState extends State<HomeMenuScreen>{
                           setState(() {
                             value = _contPassword;
                           });
+                          return null;
                         }
                       },
 
@@ -75,8 +77,12 @@ class _HomeScreenState extends State<HomeMenuScreen>{
 
                   Padding(
                     padding: const EdgeInsets.all(8.0),
-                    child: ElevatedButton(onPressed: () =>
-                        Navigator.push(context, MaterialPageRoute(builder: (_) => DetailsJobScreen())),
+                    child: ElevatedButton(onPressed: () {
+                      if(_formKey.currentState!.validate()){
+                         Navigator.push(context, MaterialPageRoute(builder: (_) => DetailsJobScreen()));
+                      }
+                   },
+
                         child: Text("Entrar", style: TextStyle(color: Colors.white),), style: ElevatedButton.styleFrom(backgroundColor: Colors.cyan, shape: BeveledRectangleBorder(borderRadius: BorderRadiusGeometry.circular(2.0))),  ),
                   )
                 ],

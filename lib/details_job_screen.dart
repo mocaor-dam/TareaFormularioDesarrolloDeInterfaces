@@ -9,6 +9,8 @@ class DetailsJobScreen extends StatefulWidget {
 }
 
 class DetailsInfoScreen extends State<DetailsJobScreen> {
+
+  final _formkey = GlobalKey<FormState>();
   bool _isRemote = false;
   bool _flutter = false;
   bool _android = false;
@@ -30,6 +32,7 @@ class DetailsInfoScreen extends State<DetailsJobScreen> {
         backgroundColor: Colors.cyan,
       ),
       body: Form(
+        key: _formkey,
         child: Column(
           children: [
             TextFormField(
@@ -42,8 +45,9 @@ class DetailsInfoScreen extends State<DetailsJobScreen> {
                   return "Este campo es obligatorio";
                 } else {
                   setState(() {
-                    value = _contText;
+                    _contText = value;
                   });
+                  return null;
                 }
               },
             ),
@@ -107,22 +111,26 @@ class DetailsInfoScreen extends State<DetailsJobScreen> {
             SizedBox(height: 10),
 
             ElevatedButton(
-              onPressed: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => DetailScreen(
-                    details: Details(
-                      _contText,
-                      _ios,
-                      _android,
-                      _flutter,
-                      _isRemote,
-                      _currentRangeValues,
+              onPressed: () {
+                if (_formkey.currentState!.validate()){
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => DetailScreen(
+                        details: Details(
+                          _contText,
+                          _ios,
+                          _android,
+                          _flutter,
+                          _isRemote,
+                          _currentRangeValues,
+                        ),
+                      ),
                     ),
-                  ),
-                ),
-              ),
-              child: Text("Ver Detalles", style: TextStyle(color: Colors.white)), style: ElevatedButton.styleFrom(backgroundColor: Colors.cyan, shape:  BeveledRectangleBorder(borderRadius: BorderRadiusGeometry.circular(2.0))),
+                  );
+                }
+              }, style: ElevatedButton.styleFrom(backgroundColor: Colors.cyan, shape:  BeveledRectangleBorder(borderRadius: BorderRadiusGeometry.circular(2.0))),
+              child: Text("Ver Detalles", style: TextStyle(color: Colors.white)),
             ),
           ],
         ),
