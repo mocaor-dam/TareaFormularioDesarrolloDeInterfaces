@@ -96,7 +96,7 @@ class DetailsInfoScreen extends State<DetailsJobScreen> {
               values: _currentRangeValues,
               min: 0,
               max: 100,
-              divisions: 5,
+              divisions: 10,
               labels: RangeLabels(
                 _currentRangeValues.start.round().toString(),
                 _currentRangeValues.end.round().toString(),
